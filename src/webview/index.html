@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src {{cspSource}}; script-src 'nonce-{{nonce}}';"
+  />
+  <title>Tunnel Inspector</title>
+  <link rel="stylesheet" href="{{styleUri}}" />
+</head>
+<body>
+  <div class="header-bar">
+    <span class="header-title">Tunnel Inspector</span>
+    <form id="addTunnelForm" class="form-group">
+      <input id="labelInput" class="label-input" type="text" placeholder="Label (optional)" />
+      <input
+        id="inspectorPortInput"
+        class="port-input"
+        type="number"
+        min="1"
+        max="65535"
+        placeholder="Inspector Port"
+        required
+      />
+      <span>→</span>
+      <input
+        id="targetHostInput"
+        class="host-input"
+        type="text"
+        value="127.0.0.1"
+        placeholder="Target Host"
+        required
+      />
+      <span>:</span>
+      <input
+        id="targetPortInput"
+        class="port-input"
+        type="number"
+        min="1"
+        max="65535"
+        placeholder="App Port"
+        required
+      />
+      <button type="submit">+ Add Tunnel</button>
+    </form>
+  </div>
+
+  <div id="tabsBar" class="tabs-bar"></div>
+  <div id="mainContainer" class="main-container"></div>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>
